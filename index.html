@@ -1,389 +1,363 @@
-<!DOCTYPE html>
+     <!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Stockroom Management System</title>
-
-<style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: 'Segoe UI', Arial, sans-serif;
-}
-
-body {
-    background: #f8faff;
-    color: #172554;
-}
-
-nav {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 20px 8%;
-    background: white;
-    box-shadow: 0 2px 12px #00000008;
-}
-
-.logo {
-    font-size: 23px;
-    font-weight: bold;
-    color: #2563eb;
-}
-
-nav a {
-    text-decoration: none;
-    color: #334155;
-    margin-left: 22px;
-    font-weight: 600;
-}
-
-.hero {
-    min-height: 580px;
-    padding: 90px 8%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 40px;
-    background: linear-gradient(120deg,#eff6ff,#ffffff);
-}
-
-.hero-content {
-    max-width: 570px;
-}
-
-.tag {
-    color: #2563eb;
-    font-weight: bold;
-    margin-bottom: 18px;
-}
-
-.hero h1 {
-    font-size: clamp(38px,5vw,58px);
-    line-height: 1.15;
-    margin-bottom: 22px;
-}
-
-.hero h1 span {
-    color: #2563eb;
-}
-
-.hero p {
-    color: #64748b;
-    font-size: 17px;
-    margin-bottom: 30px;
-    line-height: 1.8;
-}
-
-.btn {
-    display: inline-block;
-    padding: 14px 28px;
-    background: #2563eb;
-    color: white;
-    border-radius: 9px;
-    text-decoration: none;
-    font-weight: bold;
-    transition: .3s;
-}
-
-.btn:hover {
-    background: #1d4ed8;
-    transform: translateY(-3px);
-}
-
-.preview {
-    background: white;
-    padding: 28px;
-    border-radius: 20px;
-    box-shadow: 0 15px 45px #1e3a8a18;
-    width: min(100%,430px);
-}
-
-.preview h3 {
-    margin-bottom: 22px;
-}
-
-.stats {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 15px;
-}
-
-.stat {
-    padding: 22px;
-    border-radius: 12px;
-    background: #eff6ff;
-}
-
-.stat span {
-    color: #64748b;
-    font-size: 13px;
-}
-
-.stat h2 {
-    color: #2563eb;
-    margin-top: 8px;
-}
-
-.features {
-    padding: 80px 8%;
-}
-
-.heading {
-    text-align: center;
-    margin-bottom: 45px;
-}
-
-.heading h2 {
-    font-size: 35px;
-    margin-bottom: 10px;
-}
-
-.heading p {
-    color: #64748b;
-}
-
-.cards {
-    display: grid;
-    grid-template-columns: repeat(3,1fr);
-    gap: 25px;
-}
-
-.card {
-    background: white;
-    padding: 30px;
-    border-radius: 15px;
-    border: 1px solid #e2e8f0;
-    transition: .3s;
-}
-
-.card:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 12px 30px #00000010;
-}
-
-.card .icon {
-    font-size: 35px;
-    margin-bottom: 15px;
-}
-
-.card h3 {
-    margin-bottom: 12px;
-}
-
-.card p {
-    color: #64748b;
-    line-height: 1.7;
-}
-
-.about {
-    background: #eff6ff;
-    text-align: center;
-    padding: 75px 8%;
-}
-
-.about h2 {
-    font-size: 34px;
-    margin-bottom: 18px;
-}
-
-.about p {
-    max-width: 650px;
-    margin: auto;
-    color: #64748b;
-    line-height: 1.8;
-}
-
-.cta {
-    background: #172f57;
-    color: white;
-    text-align: center;
-    padding: 75px 8%;
-}
-
-.cta h2 {
-    font-size: 35px;
-    margin-bottom: 15px;
-}
-
-.cta p {
-    color: #cbd5e1;
-    margin-bottom: 25px;
-}
-
-footer {
-    background: white;
-    padding: 25px;
-    text-align: center;
-    color: #64748b;
-}
-
-@media(max-width:800px) {
-    .hero {
-        flex-direction: column;
-        padding: 65px 6%;
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8f3">
+  <meta name="description" content="A clear, simple workspace for tracking products, stock levels, outlets and margins.">
+  <title>Stockroom — Inventory, made clear</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17312a;
+      --muted: #65756e;
+      --paper: #f7f8f3;
+      --white: #fff;
+      --line: #e4eae3;
+      --green: #1e7258;
+      --green-dark: #143c31;
+      --mint: #dff1e6;
+      --lime: #d4f078;
+      --orange: #f5a76d;
+      --shadow: 0 24px 60px rgba(22, 51, 42, .12);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
-
-    .cards {
-        grid-template-columns: 1fr;
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--paper); color: var(--ink); line-height: 1.55; }
+    a { color: inherit; text-decoration: none; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    .wrap { width: min(1160px, calc(100% - 48px)); margin-inline: auto; }
+    .topbar { height: 82px; display: flex; align-items: center; justify-content: space-between; gap: 26px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; font-size: 18px; font-weight: 760; letter-spacing: -.045em; }
+    .brand-mark { width: 39px; height: 39px; display: grid; place-items: center; border-radius: 13px; color: var(--green-dark); background: var(--lime); }
+    .brand-mark svg { width: 22px; height: 22px; }
+    .nav { display: flex; align-items: center; gap: 32px; color: #61726b; font-size: 13px; font-weight: 570; }
+    .nav a:hover, .footer-links a:hover { color: var(--green); }
+    .button { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 19px; border: 1px solid transparent; border-radius: 12px; background: var(--green); color: white; font-size: 13px; font-weight: 700; transition: transform .18s ease, background .18s ease, box-shadow .18s ease; }
+    .button:hover { background: #185f49; box-shadow: 0 9px 22px #1e72582c; transform: translateY(-2px); }
+    .button svg { width: 16px; height: 16px; }
+    .button-light { background: white; color: var(--ink); border-color: #e6ebe5; }
+    .button-light:hover { background: #fbfdf9; color: var(--green); border-color: #cddcd1; }
+    .hero { position: relative; overflow: hidden; min-height: 570px; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 48px; padding: 65px 6.2% 75px; border: 1px solid #e8ede5; border-radius: 30px; background: radial-gradient(ellipse at 83% 10%, #e3f1dd 0, transparent 37%), linear-gradient(120deg, #f3f7ed 0%, #edf5eb 52%, #e5f1e6 100%); }
+    .hero::before { position: absolute; content: ""; width: 440px; height: 440px; right: -105px; bottom: -240px; border: 1px solid #cfe1cf; border-radius: 50%; box-shadow: 0 0 0 34px #ffffff30, 0 0 0 68px #ffffff26; }
+    .hero-copy, .preview-wrap { position: relative; z-index: 1; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; color: var(--green); font-size: 10px; font-weight: 790; letter-spacing: .14em; text-transform: uppercase; }
+    .eyebrow-dot { width: 8px; height: 8px; border-radius: 50%; background: #68a96d; box-shadow: 0 0 0 4px #68a96d1e; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { max-width: 550px; margin: 19px 0 18px; font-size: clamp(42px, 5vw, 66px); line-height: 1.02; letter-spacing: -.065em; font-weight: 760; }
+    h1 em { color: var(--green); font-style: normal; }
+    .hero-copy > p { max-width: 485px; margin-bottom: 26px; color: #586a61; font-size: 16px; line-height: 1.75; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 11px; }
+    .quiet-note { display: flex; align-items: center; gap: 9px; margin-top: 25px; color: #718078; font-size: 11px; }
+    .quiet-note svg { width: 17px; height: 17px; color: var(--green); }
+    .preview-wrap { padding: 22px 0 10px 8px; }
+    .float-note { position: absolute; z-index: 2; top: 0; left: -20px; display: flex; align-items: center; gap: 9px; padding: 10px 14px 10px 10px; border: 1px solid #e6eee7; border-radius: 14px; background: #fff; box-shadow: 0 12px 30px #17312a13; font-size: 11px; font-weight: 700; }
+    .float-icon { width: 30px; height: 30px; display: grid; place-items: center; border-radius: 10px; background: #eef7d9; color: #658b38; }
+    .float-icon svg { width: 16px; height: 16px; }
+    .dashboard { overflow: hidden; border: 1px solid #dce6dc; border-radius: 20px; background: #fff; box-shadow: var(--shadow); transform: rotate(1.4deg); }
+    .dash-top { display: flex; align-items: center; justify-content: space-between; padding: 18px 20px 14px; border-bottom: 1px solid #edf0ec; }
+    .dash-title { display: flex; align-items: center; gap: 10px; font-size: 12px; font-weight: 750; }
+    .dash-logo { width: 28px; height: 28px; display: grid; place-items: center; border-radius: 9px; background: var(--green-dark); color: var(--lime); }
+    .dash-logo svg { width: 16px; height: 16px; }
+    .dash-date { color: #8b9790; font-size: 9px; }
+    .dash-body { padding: 17px 19px 18px; }
+    .metric-grid { display: grid; grid-template-columns: 1.1fr 1.1fr .8fr; gap: 9px; }
+    .metric { min-width: 0; padding: 12px 12px 10px; border: 1px solid #edf0ec; border-radius: 12px; }
+    .metric span { display: block; color: #86938c; font-size: 9px; }
+    .metric strong { display: block; margin-top: 7px; font-size: 18px; letter-spacing: -.045em; }
+    .metric small { display: block; margin-top: 3px; color: #739779; font-size: 8px; }
+    .dash-chart { margin-top: 13px; padding: 13px 14px 9px; border: 1px solid #edf0ec; border-radius: 13px; }
+    .chart-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 11px; }
+    .chart-head strong { font-size: 10px; }
+    .chart-head span { color: #919c96; font-size: 8px; }
+    .chart { height: 94px; display: flex; align-items: end; justify-content: space-around; gap: 12px; border-bottom: 1px solid #edf0ec; background: repeating-linear-gradient(to bottom, transparent 0 30px, #f2f4f0 31px 32px); }
+    .chart-col { height: 100%; flex: 1; display: flex; align-items: center; justify-content: end; flex-direction: column; gap: 5px; }
+    .chart-col i { width: min(24px, 75%); min-height: 5px; border-radius: 5px 5px 0 0; background: linear-gradient(180deg, #a9d56b, #3f936c); }
+    .chart-col span { position: relative; top: 17px; color: #8d9992; font-size: 8px; }
+    .product-list { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 13px; }
+    .product-mini { display: flex; align-items: center; gap: 8px; padding: 8px; border-radius: 10px; background: #f8faf7; }
+    .product-pic { width: 25px; height: 25px; display: grid; flex: none; place-items: center; border-radius: 8px; background: #e9f1e4; color: #59835f; font-size: 10px; font-weight: 750; }
+    .product-mini b { display: block; font-size: 9px; }
+    .product-mini small { display: block; color: #8c9991; font-size: 8px; }
+    .status { margin-left: auto; padding: 3px 6px; border-radius: 99px; background: #e6f3e5; color: #4e8758; font-size: 7px; font-weight: 750; }
+    .trustline { display: flex; align-items: center; justify-content: center; gap: 13px; padding: 31px 16px 3px; color: #819088; font-size: 11px; }
+    .trustline b { color: #52645b; font-weight: 680; }
+    .trust-sep { width: 4px; height: 4px; border-radius: 50%; background: #a6b1a8; }
+    .section { padding: 104px 0; }
+    .section-heading { max-width: 630px; margin: 0 auto 43px; text-align: center; }
+    .section-heading .eyebrow { justify-content: center; }
+    h2 { margin: 12px 0 11px; font-size: clamp(32px, 4vw, 45px); line-height: 1.1; letter-spacing: -.055em; }
+    .section-heading p { margin: 0; color: var(--muted); font-size: 14px; }
+    .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+    .feature { min-height: 218px; padding: 24px 23px; border: 1px solid var(--line); border-radius: 18px; background: #fff; transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
+    .feature:hover { transform: translateY(-4px); border-color: #ccddcc; box-shadow: 0 16px 34px #17312a0e; }
+    .feature-icon { width: 42px; height: 42px; display: grid; place-items: center; margin-bottom: 19px; border-radius: 13px; background: #eaf4e7; color: var(--green); }
+    .feature-icon svg { width: 20px; height: 20px; }
+    .feature h3 { margin: 0 0 8px; font-size: 15px; letter-spacing: -.025em; }
+    .feature p { max-width: 300px; margin: 0; color: #718078; font-size: 12px; line-height: 1.7; }
+    .how { position: relative; overflow: hidden; padding: 84px 0 90px; border-radius: 28px; background: var(--green-dark); color: white; }
+    .how::after { position: absolute; right: -120px; top: -260px; width: 540px; height: 540px; border: 1px solid #d4f07820; border-radius: 50%; content: ""; box-shadow: 0 0 0 45px #d4f0780b, 0 0 0 90px #d4f07808; }
+    .how .wrap { position: relative; z-index: 1; }
+    .how .section-heading { margin-bottom: 47px; }
+    .how .eyebrow { color: var(--lime); }
+    .how h2 { color: white; }
+    .how .section-heading p { color: #b5c8bc; }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .step { padding: 0 22px 0 0; }
+    .step-num { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; color: var(--lime); font-size: 11px; font-weight: 780; letter-spacing: .1em; }
+    .step-num::after { height: 1px; flex: 1; background: #ffffff25; content: ""; }
+    .step h3 { margin: 0 0 9px; color: #f8fcf6; font-size: 16px; }
+    .step p { max-width: 275px; margin: 0; color: #b5c8bc; font-size: 12px; line-height: 1.75; }
+    .about { display: grid; grid-template-columns: .9fr 1.1fr; align-items: center; gap: 75px; padding-block: 95px; }
+    .about-visual { position: relative; min-height: 300px; display: grid; place-items: center; overflow: hidden; border: 1px solid #e5ebe2; border-radius: 22px; background: linear-gradient(135deg, #eef4e6, #e3efe5); }
+    .about-visual::before, .about-visual::after { position: absolute; width: 250px; height: 250px; border: 1px solid #cedfcf; border-radius: 50%; content: ""; }
+    .about-visual::after { width: 180px; height: 180px; }
+    .warehouse-mark { position: relative; z-index: 1; width: 92px; height: 92px; display: grid; place-items: center; border: 9px solid #ffffff82; border-radius: 28px; background: var(--green); color: var(--lime); box-shadow: 0 15px 35px #1c60401c; }
+    .warehouse-mark svg { width: 43px; height: 43px; }
+    .about-copy .eyebrow { margin-bottom: 5px; }
+    .about-copy h2 { margin-bottom: 16px; }
+    .about-copy p { max-width: 490px; color: var(--muted); font-size: 14px; line-height: 1.8; }
+    .about-points { display: grid; gap: 11px; margin: 22px 0 25px; }
+    .about-point { display: flex; align-items: center; gap: 10px; color: #40574b; font-size: 12px; font-weight: 620; }
+    .about-point svg { width: 17px; height: 17px; flex: none; color: #579066; }
+    .faq { padding: 18px 0 95px; }
+    .faq-layout { display: grid; grid-template-columns: .7fr 1.3fr; gap: 72px; }
+    .faq-title h2 { font-size: 34px; }
+    .faq-title p { max-width: 280px; color: var(--muted); font-size: 13px; }
+    .faq-list { border-top: 1px solid var(--line); }
+    details { border-bottom: 1px solid var(--line); }
+    summary { position: relative; padding: 18px 38px 18px 0; list-style: none; cursor: pointer; font-size: 13px; font-weight: 680; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { position: absolute; top: 15px; right: 3px; width: 24px; height: 24px; display: grid; place-items: center; border-radius: 50%; background: #eaf2e8; color: var(--green); content: "+"; font-size: 17px; font-weight: 500; }
+    details[open] summary::after { content: "−"; }
+    details p { max-width: 590px; margin: -4px 0 18px; color: #718078; font-size: 12px; line-height: 1.75; }
+    .cta { position: relative; overflow: hidden; display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-bottom: 74px; padding: 37px 43px; border-radius: 22px; background: var(--lime); }
+    .cta::after { position: absolute; right: 215px; bottom: -105px; width: 250px; height: 250px; border: 1px solid #33613c20; border-radius: 50%; content: ""; box-shadow: 0 0 0 25px #33613c08, 0 0 0 50px #33613c07; }
+    .cta-copy, .cta .button { position: relative; z-index: 1; }
+    .cta h2 { margin: 0 0 5px; font-size: clamp(24px, 3vw, 34px); }
+    .cta p { margin: 0; color: #516b4c; font-size: 12px; }
+    .cta .button { background: var(--green-dark); }
+    .cta .button:hover { background: #245749; }
+    footer { border-top: 1px solid var(--line); }
+    .footer-inner { min-height: 95px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .footer-inner .brand { font-size: 15px; }
+    .footer-inner .brand-mark { width: 31px; height: 31px; border-radius: 10px; }
+    .footer-inner .brand-mark svg { width: 18px; height: 18px; }
+    .copyright { color: #819087; font-size: 10px; }
+    .footer-links { display: flex; gap: 21px; color: #718078; font-size: 11px; }
+    :focus-visible { outline: 3px solid #79ad57; outline-offset: 4px; border-radius: 5px; }
+    @media (max-width: 900px) {
+      .hero { min-height: auto; grid-template-columns: 1fr .92fr; gap: 24px; padding-inline: 5%; }
+      .preview-wrap { padding-left: 0; }
+      .float-note { left: -9px; }
+      .about { gap: 40px; }
+      .faq-layout { gap: 42px; }
     }
-
-    nav {
-        padding: 18px 5%;
+    @media (max-width: 700px) {
+      .wrap { width: min(100% - 32px, 520px); }
+      .topbar { height: 70px; }
+      .nav { display: none; }
+      .topbar > .button { min-height: 42px; padding-inline: 13px; font-size: 11px; }
+      .brand { font-size: 16px; }
+      .brand-mark { width: 35px; height: 35px; }
+      .hero { grid-template-columns: 1fr; gap: 17px; padding: 47px 23px 30px; border-radius: 23px; }
+      h1 { max-width: 520px; font-size: clamp(43px, 12vw, 60px); }
+      .hero-copy > p { font-size: 14px; }
+      .preview-wrap { width: min(100%, 440px); margin: 3px auto 0; padding: 24px 5px 7px; }
+      .dashboard { transform: rotate(.5deg); }
+      .float-note { left: 0; }
+      .trustline { flex-wrap: wrap; gap: 9px; padding-top: 24px; font-size: 10px; }
+      .section { padding: 74px 0; }
+      .section-heading { margin-bottom: 30px; }
+      .feature-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .feature { min-height: 205px; padding: 18px 16px; }
+      .feature-icon { margin-bottom: 14px; }
+      .feature h3 { font-size: 13px; }
+      .feature p { font-size: 11px; }
+      .how { padding: 69px 0; border-radius: 22px; }
+      .steps { grid-template-columns: 1fr; gap: 25px; }
+      .step { padding: 0; }
+      .step-num { margin-bottom: 12px; }
+      .about { grid-template-columns: 1fr; gap: 30px; padding-block: 75px; }
+      .about-visual { min-height: 235px; }
+      .faq { padding-bottom: 74px; }
+      .faq-layout { grid-template-columns: 1fr; gap: 18px; }
+      .faq-title h2 { font-size: 31px; }
+      .cta { align-items: flex-start; flex-direction: column; margin-bottom: 45px; padding: 28px 24px; }
+      .cta::after { right: -45px; }
+      .footer-inner { align-items: flex-start; flex-wrap: wrap; padding-block: 22px; }
+      .copyright { order: 3; width: 100%; }
+      .footer-links { gap: 14px; }
     }
-
-    nav a:not(.btn) {
-        display: none;
+    @media (max-width: 390px) {
+      .hero-actions { align-items: stretch; flex-direction: column; }
+      .feature-grid { grid-template-columns: 1fr; }
+      .feature { min-height: auto; }
+      .product-list { grid-template-columns: 1fr; }
+      .dash-date { display: none; }
     }
-
-    .features {
-        padding: 60px 6%;
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
     }
-}
-</style>
+  </style>
 </head>
-
-<body>
-
-<nav>
-    <div class="logo">📦 Stockroom</div>
-    <div>
-        <a href="#home">Home</a>
-        <a href="#features">Features</a>
-        <a href="#about">About</a>
-        <a href="stockroom-dashboard.html" class="btn">
-            Get Started →
-        </a>
-    </div>
-</nav>
-
-<section class="hero" id="home">
-
-    <div class="hero-content">
-        <div class="tag">SMART INVENTORY MANAGEMENT</div>
-
-        <h1>
-            Welcome to Your
-            <span>Smart Stockroom</span>
-        </h1>
-
-        <p>
-            Manage your inventory easily, track products,
-            monitor stock levels and organize your stockroom
-            with our simple and powerful management system.
-        </p>
-
-        <a href="stockroom-dashboard.html" class="btn">
-            Get Started →
-        </a>
-    </div>
-
-    <div class="preview">
-        <h3>📊 Dashboard Preview</h3>
-
-        <div class="stats">
-            <div class="stat">
-                <span>Total Products</span>
-                <h2>1,250</h2>
-            </div>
-
-            <div class="stat">
-                <span>Available Stock</span>
-                <h2>980</h2>
-            </div>
-
-            <div class="stat">
-                <span>Low Stock</span>
-                <h2>18</h2>
-            </div>
-
-            <div class="stat">
-                <span>Categories</span>
-                <h2>12</h2>
-            </div>
-        </div>
-    </div>
-
-</section>
-
-<section class="features" id="features">
-
-    <div class="heading">
-        <h2>Our Features</h2>
-        <p>Everything you need to manage your stockroom.</p>
-    </div>
-
-    <div class="cards">
-
-        <div class="card">
-            <div class="icon">📦</div>
-            <h3>Product Management</h3>
-            <p>Organize and manage all your inventory products easily.</p>
-        </div>
-
-        <div class="card">
-            <div class="icon">📊</div>
-            <h3>Dashboard Analytics</h3>
-            <p>View important inventory information in one place.</p>
-        </div>
-
-        <div class="card">
-            <div class="icon">⚠️</div>
-            <h3>Stock Monitoring</h3>
-            <p>Identify low-stock products and monitor availability.</p>
-        </div>
-
-        <div class="card">
-            <div class="icon">🔍</div>
-            <h3>Easy Search</h3>
-            <p>Find inventory information quickly and conveniently.</p>
-        </div>
-
-        <div class="card">
-            <div class="icon">🗂️</div>
-            <h3>Category Management</h3>
-            <p>Keep your products organized by categories.</p>
-        </div>
-
-        <div class="card">
-            <div class="icon">⚡</div>
-            <h3>Simple Interface</h3>
-            <p>Enjoy an easy-to-use and organized management experience.</p>
-        </div>
-
-    </div>
-
-</section>
-
-<section class="about" id="about">
-    <h2>About Our Project</h2>
-
-    <p>
-        Our Stockroom Management System is designed to
-        simplify inventory operations. It helps users
-        organize products, monitor stock and manage
-        inventory through a user-friendly dashboard.
-    </p>
-</section>
-
-<section class="cta">
-    <h2>Ready to Get Started?</h2>
-    <p>Explore your stockroom management dashboard today.</p>
-
-    <a href="stockroom-dashboard.html" class="btn">
-        Open Dashboard →
+<body id="top">
+  <header class="wrap topbar">
+    <a class="brand" href="#top" aria-label="Stockroom home">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="m4 8 8-4 8 4v9l-8 4-8-4V8Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m4.5 8.2 7.5 4 7.5-4M12 12.3V21M8 6l8 4" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span>
+      <span>Stockroom</span>
     </a>
-</section>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="#features">Features</a>
+      <a href="#how-it-works">How it works</a>
+      <a href="#about">About</a>
+    </nav>
+    <a class="button" href="/stockroom-dashboard.html">Open workspace <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  </header>
 
-<footer>
-    © 2026 Stockroom Management System
-    <br>
-</footer>
+  <main>
+    <section class="wrap hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> Inventory, without the guesswork</div>
+        <h1 id="hero-title">Know what’s in stock. <em>Know what’s next.</em></h1>
+        <p>Keep products, stock levels and outlet activity in one calm, clear workspace. Spend less time searching and more time keeping things moving.</p>
+        <div class="hero-actions">
+          <a class="button" href="/stockroom-dashboard.html">Go to your dashboard <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a class="button button-light" href="#features">Explore features</a>
+        </div>
+        <div class="quiet-note"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m5 10 3.2 3.2L15.5 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.4"/></svg> A straightforward workspace for your day-to-day stock</div>
+      </div>
+      <div class="preview-wrap" aria-label="Illustration of the Stockroom inventory dashboard">
+        <div class="float-note"><span class="float-icon"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 14.5 8 10l2.6 2.4L16 6.5M12.5 6.5H16v3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Stock overview at a glance</div>
+        <div class="dashboard">
+          <div class="dash-top">
+            <div class="dash-title"><span class="dash-logo"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4 8 8-4 8 4v9l-8 4-8-4V8Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m4.5 8.2 7.5 4 7.5-4M12 12.3V21" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span>Inventory overview</div>
+            <span class="dash-date">Sample workspace</span>
+          </div>
+          <div class="dash-body">
+            <div class="metric-grid">
+              <div class="metric"><span>Total units</span><strong>655</strong><small>Across 4 locations</small></div>
+              <div class="metric"><span>Inventory value</span><strong>₹34,150</strong><small>At purchase cost</small></div>
+              <div class="metric"><span>Products</span><strong>10</strong><small>In catalogue</small></div>
+            </div>
+            <div class="dash-chart">
+              <div class="chart-head"><strong>Stock by product</strong><span>Units across locations</span></div>
+              <div class="chart" aria-hidden="true">
+                <div class="chart-col"><i style="height:92%"></i><span>Rice</span></div>
+                <div class="chart-col"><i style="height:72%"></i><span>Sugar</span></div>
+                <div class="chart-col"><i style="height:57%"></i><span>Oil</span></div>
+                <div class="chart-col"><i style="height:67%"></i><span>Dal</span></div>
+                <div class="chart-col"><i style="height:48%"></i><span>Soap</span></div>
+                <div class="chart-col"><i style="height:38%"></i><span>Tea</span></div>
+                <div class="chart-col"><i style="height:28%"></i><span>Coffee</span></div>
+                <div class="chart-col"><i style="height:83%"></i><span>Salt</span></div>
+              </div>
+            </div>
+            <div class="product-list">
+              <div class="product-mini"><span class="product-pic">Ri</span><span><b>Rice</b><small>100 units</small></span><span class="status">Healthy</span></div>
+              <div class="product-mini"><span class="product-pic">Su</span><span><b>Sugar</b><small>80 units</small></span><span class="status">Healthy</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
+    <div class="wrap trustline" aria-label="Workspace capabilities">
+      <b>One view of your stock</b><span class="trust-sep"></span><span>Warehouse + outlets</span><span class="trust-sep"></span><span>Products, quantities and value</span>
+    </div>
+
+    <section class="wrap section" id="features" aria-labelledby="features-title">
+      <div class="section-heading">
+        <div class="eyebrow">Your stock, in good order</div>
+        <h2 id="features-title">The essentials, all in one place.</h2>
+        <p>Simple tools to see what you have, where it is and what needs your attention.</p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature">
+          <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4 8 8-4 8 4v9l-8 4-8-4V8Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m4.5 8.2 7.5 4 7.5-4M12 12.3V21" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span>
+          <h3>Product catalogue</h3><p>Keep a tidy list of products with quantities, unit costs and selling prices.</p>
+        </article>
+        <article class="feature">
+          <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 19V5m0 14h17M8 15v-4m5 4V7m5 8V9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+          <h3>At-a-glance dashboard</h3><p>See total units, inventory value and stock levels together in one view.</p>
+        </article>
+        <article class="feature">
+          <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 21 19H3L12 3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 9v4m0 3h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+          <h3>Stock health</h3><p>Spot low, out-of-stock and slow-moving products before they get overlooked.</p>
+        </article>
+        <article class="feature">
+          <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+          <h3>Quick product search</h3><p>Find an item in your catalogue and filter products by stock status.</p>
+        </article>
+        <article class="feature">
+          <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20V9l8-5 8 5v11M8 20v-6h8v6M4 10h16" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span>
+          <h3>Outlet movements</h3><p>Move stock from your warehouse, keep outlet quantities visible and record sales.</p>
+        </article>
+        <article class="feature">
+          <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 18h16M6 15l4-4 3 2 5-6M15 7h3v3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <h3>Profit planner</h3><p>Estimate how many units you need to sell to cover costs and reach a target.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap how" id="how-it-works" aria-labelledby="how-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <div class="eyebrow">A simpler stock routine</div>
+          <h2 id="how-title">From stock check to next step.</h2>
+          <p>Get the picture, make the update, then get back to your work.</p>
+        </div>
+        <div class="steps">
+          <article class="step"><div class="step-num">01</div><h3>Get the overview</h3><p>Start with a clear snapshot of products, total units and stock health.</p></article>
+          <article class="step"><div class="step-num">02</div><h3>Make a quick update</h3><p>Restock the warehouse, send goods to an outlet or record a sale.</p></article>
+          <article class="step"><div class="step-num">03</div><h3>Plan with confidence</h3><p>Check product margins and use the planner to estimate quantities.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap about" id="about" aria-labelledby="about-title">
+      <div class="about-visual" aria-hidden="true"><div class="warehouse-mark"><svg viewBox="0 0 24 24" fill="none"><path d="m4 8 8-4 8 4v9l-8 4-8-4V8Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m4.5 8.2 7.5 4 7.5-4M12 12.3V21" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></div></div>
+      <div class="about-copy">
+        <div class="eyebrow">Made for everyday operations</div>
+        <h2 id="about-title">Less hunting. More knowing.</h2>
+        <p>Stockroom brings the everyday inventory tasks into one approachable workspace. Keep an eye on your catalogue, follow stock between your warehouse and outlets, and make updates without digging through a maze of screens.</p>
+        <div class="about-points">
+          <div class="about-point"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/><path d="m6.3 10 2.4 2.4 5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Easy-to-read stock summaries</div>
+          <div class="about-point"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/><path d="m6.3 10 2.4 2.4 5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Clear product and location views</div>
+          <div class="about-point"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/><path d="m6.3 10 2.4 2.4 5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>A useful starting point for better stock habits</div>
+        </div>
+        <a class="button" href="/stockroom-dashboard.html">Take a look inside <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+    </section>
+
+    <section class="wrap faq" aria-labelledby="faq-title">
+      <div class="faq-layout">
+        <div class="faq-title"><div class="eyebrow">A few useful details</div><h2 id="faq-title">Good to know.</h2><p>Quick answers before you open the workspace.</p></div>
+        <div class="faq-list">
+          <details><summary>What can I manage in Stockroom?</summary><p>The workspace includes a product catalogue, stock overview, warehouse restocking, outlet transfers and sales, plus a simple profit and break-even planner.</p></details>
+          <details><summary>Can I see stock across multiple locations?</summary><p>Yes. The current workspace shows your central warehouse and three outlets, with quantities available by location.</p></details>
+          <details><summary>Where are dashboard updates saved?</summary><p>The current demo saves inventory changes in the browser you use to open the workspace. Data does not sync between browsers or devices.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap cta" aria-labelledby="cta-title">
+      <div class="cta-copy"><h2 id="cta-title">Ready for a clearer stock view?</h2><p>Open the workspace and get straight to your inventory.</p></div>
+      <a class="button" href="/stockroom-dashboard.html">Open Stockroom <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <a class="brand" href="#top" aria-label="Stockroom home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="m4 8 8-4 8 4v9l-8 4-8-4V8Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m4.5 8.2 7.5 4 7.5-4M12 12.3V21" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span><span>Stockroom</span></a>
+      <span class="copyright">© 2026 Stockroom Management System</span>
+      <nav class="footer-links" aria-label="Footer navigation"><a href="#features">Features</a><a href="#about">About</a><a href="/stockroom-dashboard.html">Dashboard</a></nav>
+    </div>
+  </footer>
 </body>
 </html>
+
 
 <!doctype html>
 <html lang="en">
