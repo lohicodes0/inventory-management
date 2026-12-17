@@ -1,0 +1,47 @@
+.navbar {
+  display: flex;
+  align-items: center;
+  padding: 15px 5%;
+  background: #ffffff;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+
+.logo img {
+  width: 65px;
+  height: 65px;
+  object-fit: contain;
+}
+
+.logo-text h1 {
+  font-size: 30px;
+  font-weight: 800;
+  color: #075be5;
+  margin: 0;
+}
+
+.logo-text p {
+  font-size: 14px;
+  color: #172554;
+  margin: 3px 0 0;
+}
+
+@media (max-width: 600px) {
+  .logo img {
+    width: 48px;
+    height: 48px;
+  }
+
+  .logo-text h1 {
+    font-size: 22px;
+  }
+
+  .logo-text p {
+    font-size: 11px;
+  }
+}
